@@ -1,0 +1,35 @@
+[project]
+name = "harpy-eagle"
+version = "0.6.0"
+description = "Harpy Eagle v6: robust, testable vehicle detection (police, military, rental truck)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Harpy Eagle Team" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E","F","I","UP","B"]
+ignore = ["E501"]  # handled by line-length
+src = ["engine","apps","tools","tests"]
+
+[tool.isort]
+profile = "black"
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+exclude = ["venv", ".venv"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]

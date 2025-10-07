@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Builds / runs
+runs/
+models/*.engine
+models/*.onnx
+models/*.tflite
+models/*.trt
+models/*.pt
+!models/.gitkeep
+
+# Datasets (keep structure only)
+datasets/**/images/**
+datasets/**/labels/**
+datasets/**/hard_negatives/**
+!datasets/harpy3/.gitkeep
+!datasets/harpy3/images/.gitkeep
+!datasets/harpy3/labels/.gitkeep
+!datasets/harpy3/hard_negatives/.gitkeep
+!datasets/harpy3/data.yaml
+!datasets/harpy3/LABELING_CHECKLIST.md
+
+# Downloads
+data/ingest/**
+!data/ingest/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
