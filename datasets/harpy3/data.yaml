@@ -1,0 +1,20 @@
+# Harpy Eagle vehicle detection dataset
+# Used by Ultralytics YOLOv8 for training and evaluation
+
+# Image paths
+train: datasets/harpy3/images/train
+val: datasets/harpy3/images/val
+test: datasets/harpy3/images/test
+
+# Number of classes
+nc: 3
+
+# Class names
+names:
+  - police
+  - military
+  - rental_truck
+
+# Optional metadata
+path: datasets/harpy3
+roboflow: false

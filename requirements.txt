@@ -1,0 +1,28 @@
+# core
+numpy>=1.25
+opencv-python>=4.8
+pillow>=9.5
+tqdm>=4.65
+
+# inference & training (Ultralytics YOLOv8 recommended)
+ultralytics>=8.0.150
+
+# optional: ONNX runtime, tflite, etc. add later per profile
+onnxruntime>=1.15
+
+# utils
+pydantic>=2.7
+python-dotenv>=1.0
+requests>=2.31
+twilio>=8.0
+
+
+jsonschema>=4.22
+mss>=9.0
+ffmpeg-python>=0.2
+pyyaml>=6.0
+PySimpleGUIQt>=0.35.0
+pytest>=8.0
+cyclonedx-bom>=4.1  # for SBOM
+
+yt-dlp>=2024.8.6

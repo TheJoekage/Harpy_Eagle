@@ -1,0 +1,4 @@
+{
+  "tests/test_clip_writer.py": true,
+  "tests/test_detector_basic.py": true
+}

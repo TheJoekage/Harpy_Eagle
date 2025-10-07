@@ -1,0 +1,44 @@
+{
+  "profile": "desktop",
+  "profiles": {
+    "desktop": { "backend": "torch", "model": "yolov8n.pt", "imgsz": 640, "device": "cuda:0", "half": true, "conf": 0.35 },
+    "cpu":     { "backend": "torch", "model": "yolov8n.pt", "imgsz": 512, "device": "cpu",    "half": false, "conf": 0.40 }
+  },
+  "alert_rules": {
+    "police":       { "thresh": 0.80, "min_frames": 2, "cooldown_s": 30 },
+    "military":     { "thresh": 0.75, "min_frames": 2, "cooldown_s": 30 },
+    "rental_truck": { "thresh": 0.70, "min_frames": 2, "cooldown_s": 30 }
+  },
+  "notifiers": {
+    "email": {
+      "smtp_host": "smtp.example.com",
+      "smtp_port": 587,
+      "smtp_user": "you@example.com",
+      "smtp_pass": "CHANGE_ME",
+      "from": "harpy@example.com",
+      "to": ["ops@example.com"]
+    },
+    "twilio": {
+      "account_sid": "CHANGE_ME",
+      "auth_token": "CHANGE_ME",
+      "from": "+10000000000",
+      "to": ["+1xxxxxxxxxx"]
+    }
+  },
+  "active_learning": {
+    "sample_fps": 1,
+    "frame_stride": 1,
+    "max_frames_per_video": 800,
+    "auto_label": {
+      "police": 0.90,
+      "military": 0.90,
+      "rental_truck": 0.90
+    },
+    "auto_negative_conf": 0.10,
+    "min_new_samples_to_retrain": 200,
+    "promotion_rules": {
+      "require_map_increase": true,
+      "max_fp_rate": 0.05
+    }
+  }
+}

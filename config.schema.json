@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Harpy Eagle config",
+  "type": "object",
+  "required": ["profile","profiles","alert_rules"],
+  "properties": {
+    "profile": {"type": "string"},
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "backend": {"type":"string"},
+          "model": {"type":"string"},
+          "imgsz": {"type":"integer"},
+          "device": {"type":"string"},
+          "half": {"type":"boolean"},
+          "conf": {"type":"number"}
+        },
+        "required":["backend","model","imgsz","conf"]
+      }
+    },
+    "alert_rules": {
+      "type":"object",
+      "patternProperties": {
+        ".*": {
+          "type":"object",
+          "properties": {
+            "thresh": {"type":"number"},
+            "min_frames": {"type":"integer"},
+            "cooldown_s": {"type":"number"}
+          },
+          "required":["thresh","min_frames"]
+        }
+      }
+    },
+    "notifiers": {
+      "type":"object"
+    }
+  }
+}
